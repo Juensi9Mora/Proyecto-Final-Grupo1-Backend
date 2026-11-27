@@ -15,4 +15,15 @@ public class EstadoUsuarioMapper {
             default -> null;
         };
     }
+
+    @Named("estadoUsuarioToString")
+    public static String estadoUsuarioToString(EstadoRol estadoUsuario){
+        if(estadoUsuario == null) return null;
+
+        return switch (estadoUsuario){
+            case ACTIVO -> "ACTIVO";
+            case INACTIVO -> "INACTIVO";
+            default -> null;
+        };
+    }
 }

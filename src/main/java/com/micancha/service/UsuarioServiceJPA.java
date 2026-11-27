@@ -1,9 +1,15 @@
 package com.micancha.service;
 
+import com.micancha.dto.UsuarioDto;
 import com.micancha.entity.UsuarioEntity;
+import com.micancha.exception.RecursoNoEncontradoException;
+import com.micancha.exception.UsuarioNoEncontradoException;
+import com.micancha.mapper.UsuarioMapper;
 import com.micancha.repository.UsuarioRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,12 +17,49 @@ import java.util.Optional;
 @Service
 public class UsuarioServiceJPA implements UsuarioService {
     private final UsuarioRepository usuarioRepository;
+    private final UsuarioMapper usuarioMapper;
 
-    public UsuarioServiceJPA(UsuarioRepository usuarioRepository) {
+    public UsuarioServiceJPA(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper) {
         this.usuarioRepository = usuarioRepository;
+        this.usuarioMapper = usuarioMapper;
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public Page<UsuarioDto> findAll(Pageable pageable) {
+        return this.usuarioRepository.findAll(pageable)
+                .map(usuarioMapper::toDto);
+    }
+
+    @Override
+    public UsuarioDto findById(Long id) {
+        return this.usuarioMapper.toDto(usuarioRepository.findById(id)
+                .orElseThrow(() -> new UsuarioNoEncontradoException("Usuario con encontrado con Id " + id)));
+    }
+
+    @Override
+    public UsuarioDto save(UsuarioDto usuarioDto) {
+        return null;
+    }
+
+    @Override
+    public UsuarioDto update(Long id, UsuarioDto usuarioDto) {
+        return null;
+    }
+
+    @Override
+    public void deleteById(Long id) {
+
+    }
+
+    @Override
+    public Optional<UsuarioDto> findByEmail(String email) {
+        return Optional.empty();
+    }
+
+
+
+/*    @Override
     public List<UsuarioEntity> findAll() {
         return usuarioRepository.findAll();
 
@@ -72,6 +115,6 @@ public class UsuarioServiceJPA implements UsuarioService {
     @Override
     public Optional<UsuarioEntity> findByEmail(String email) {
         return usuarioRepository.findByEmailIgnoreCase(email);
-    }
+    }*/
 }
 

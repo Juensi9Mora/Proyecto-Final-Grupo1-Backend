@@ -10,7 +10,7 @@ public record UsuarioDto(
         @NotNull @NotBlank String telefono,
         @NotNull @NotBlank String email,
         @NotNull @NotBlank String estado,
-        Long rolId
+        @NotNull Long rolId
 ) {
     /*public static UsuarioDto fromEntity(UsuarioEntity usuario) {
         return new UsuarioDto(
