@@ -35,4 +35,5 @@ public class GlobalExceptionHandler {
         problema.setTitle("Usuario no encontrado");
         return problema;
     }
+
 }

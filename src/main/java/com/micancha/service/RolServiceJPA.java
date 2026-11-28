@@ -10,6 +10,7 @@ import java.util.Optional;
 
 @Service
 public class RolServiceJPA implements RolService {
+
     private final RolRepository rolRepository;
 
     public RolServiceJPA(RolRepository rolRepository) {
@@ -52,7 +53,7 @@ public class RolServiceJPA implements RolService {
 
     @Override
     public Optional<RolEntity> findByTipo(String tipo) {
-        return rolRepository.findByTipoIgnoreCase(tipo);
+        return rolRepository.findByTipo(tipo);
     }
 
 }

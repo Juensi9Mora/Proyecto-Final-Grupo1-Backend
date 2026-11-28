@@ -1,27 +1,43 @@
 package com.micancha.service;
 
 import com.micancha.dto.UsuarioDto;
+import com.micancha.dto.UsuarioRequestDto;
+import com.micancha.emuns.EstadoUsuario;
+import com.micancha.entity.RolEntity;
 import com.micancha.entity.UsuarioEntity;
-import com.micancha.exception.RecursoNoEncontradoException;
+import com.micancha.exception.DatosInvalidosException;
+import com.micancha.exception.UsuarioDuplicadoException;
 import com.micancha.exception.UsuarioNoEncontradoException;
+import com.micancha.mapper.UsuarioRequestMapper;
 import com.micancha.mapper.UsuarioMapper;
+import com.micancha.repository.RolRepository;
 import com.micancha.repository.UsuarioRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
 public class UsuarioServiceJPA implements UsuarioService {
-    private final UsuarioRepository usuarioRepository;
-    private final UsuarioMapper usuarioMapper;
 
-    public UsuarioServiceJPA(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper) {
+    private static final String ROL_POR_DEFECTO = "CLIENTE";
+
+    private final UsuarioRepository usuarioRepository;
+    private final RolRepository rolRepository;
+    private final UsuarioMapper usuarioMapper;
+    private final UsuarioRequestMapper usuarioRequestMapper;
+    private final PasswordEncoder passwordEncoder;
+
+
+    public UsuarioServiceJPA(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper, RolRepository rolRepository, UsuarioRequestMapper usuarioRequestMapper, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
+        this.rolRepository = rolRepository;
+        this.usuarioRequestMapper = usuarioRequestMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -38,11 +54,39 @@ public class UsuarioServiceJPA implements UsuarioService {
     }
 
     @Override
-    public UsuarioDto save(UsuarioDto usuarioDto) {
-        return null;
+    @Transactional
+    public UsuarioDto save(UsuarioRequestDto dto) {
+
+        if (!dto.contrasena().equals(dto.confirmarContrasena())) {
+            throw new DatosInvalidosException("Las contraseñas no coinciden");
+        }
+
+        String email = dto.email().trim().toLowerCase();
+        String telefono = dto.telefono().replaceAll("\\s+", "");
+
+        if (usuarioRepository.existsByEmailIgnoreCase(email)) {
+            throw new UsuarioDuplicadoException("Ya existe un usuario con el correo " + email);
+        }
+        if (usuarioRepository.existsByTelefono(telefono)) {
+            throw new UsuarioDuplicadoException("Ya existe un usuario con el teléfono " + telefono);
+        }
+
+        RolEntity rolCliente = rolRepository.findByTipo(ROL_POR_DEFECTO)
+                .orElseThrow(() -> new IllegalStateException("No existe el rol " + ROL_POR_DEFECTO +  " en la base de datos"));
+
+        UsuarioEntity usuario = usuarioRequestMapper.toEntity(dto);
+        usuario.setNombre(dto.nombre().trim());
+        usuario.setEmail(email);
+        usuario.setTelefono(telefono);
+        usuario.setContrasena(passwordEncoder.encode(dto.contrasena()));
+        usuario.setEstado(EstadoUsuario.ACTIVO.name());
+        usuario.setRol(rolCliente);
+
+        return usuarioMapper.toDto(usuarioRepository.save(usuario));
     }
 
     @Override
+    @Transactional
     public UsuarioDto update(Long id, UsuarioDto usuarioDto) {
         return null;
     }

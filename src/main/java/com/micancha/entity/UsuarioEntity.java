@@ -33,8 +33,8 @@ public class UsuarioEntity {
     @Column(nullable = false, length = 20)
     private String estado;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "rol_id", nullable = false)
-    private RolEntity rolId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "rol_id")
+    private RolEntity rol;
 
 }

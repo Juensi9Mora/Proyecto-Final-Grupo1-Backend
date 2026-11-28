@@ -1,12 +1,16 @@
 package com.micancha.controller;
 
 import com.micancha.dto.UsuarioDto;
+import com.micancha.dto.UsuarioRequestDto;
 import com.micancha.entity.UsuarioEntity;
 import com.micancha.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,8 +44,8 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public UsuarioDto createUsuario(@RequestBody UsuarioEntity usuario) {
-        return null;
+    public ResponseEntity<UsuarioDto> save(@Valid @RequestBody UsuarioRequestDto usuario) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.save(usuario));
     }
 
     @PutMapping("/{id}")

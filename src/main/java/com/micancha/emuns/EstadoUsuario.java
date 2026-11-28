@@ -1,6 +1,6 @@
 package com.micancha.emuns;
 
-public enum EstadoRol {
+public enum EstadoUsuario {
     ACTIVO,
     INACTIVO
 }
