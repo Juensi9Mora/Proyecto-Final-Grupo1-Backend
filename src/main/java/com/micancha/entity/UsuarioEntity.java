@@ -21,7 +21,7 @@ public class UsuarioEntity {
     @Column(nullable = false, length = 150)
     private String nombre;
 
-    @Column(nullable = false, length = 25)
+    @Column(nullable = false, length = 25, unique = true)
     private String telefono;
 
     @Column(nullable = false, unique = true, length = 150)
@@ -34,7 +34,7 @@ public class UsuarioEntity {
     private String estado;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "rol_id", nullable = false)
+    @JoinColumn(name = "rol_id")
     private RolEntity rol;
 
 }

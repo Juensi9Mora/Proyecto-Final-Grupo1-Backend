@@ -28,4 +28,12 @@ public class GlobalExceptionHandler {
         problema.setTitle("Reserva inválida");
         return problema;
     }
+
+    @ExceptionHandler(UsuarioNoEncontradoException.class)
+    public ProblemDetail handleException(UsuarioNoEncontradoException ex) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problema.setTitle("Usuario no encontrado");
+        return problema;
+    }
+
 }

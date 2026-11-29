@@ -8,6 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface RolRepository extends JpaRepository<RolEntity, Long> {
-    Optional<RolEntity> findByTipoIgnoreCase(String tipo);
+    Optional<RolEntity> findByTipo(String tipo);
 
 }
