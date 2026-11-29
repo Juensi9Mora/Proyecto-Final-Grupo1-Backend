@@ -1,5 +1,7 @@
 package com.micancha.service;
 
+import com.micancha.dto.LoginRequestDto;
+import com.micancha.dto.LoginResponseDto;
 import com.micancha.dto.UsuarioDto;
 import com.micancha.dto.UsuarioRequestDto;
 import com.micancha.entity.UsuarioEntity;
@@ -15,5 +17,7 @@ public interface UsuarioService {
     UsuarioDto save(UsuarioRequestDto usuarioRequestDto);
     UsuarioDto update(Long id, UsuarioDto usuarioDto);
     void deleteById(Long id);
-    Optional<UsuarioDto> findByEmail(String email);}
+    Optional<UsuarioDto> findByEmail(String email);
+    LoginResponseDto login(LoginRequestDto dto);
+}
 

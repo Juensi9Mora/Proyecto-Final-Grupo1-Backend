@@ -43,10 +43,6 @@ public class UsuarioController {
         return usuarioService.findById(id);
     }
 
-    @PostMapping
-    public ResponseEntity<UsuarioDto> save(@Valid @RequestBody UsuarioRequestDto usuario) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.save(usuario));
-    }
 
     @PutMapping("/{id}")
     public UsuarioDto updateUsuario(@PathVariable Long id, @RequestBody UsuarioEntity usuario) {
