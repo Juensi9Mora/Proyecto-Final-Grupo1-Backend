@@ -50,7 +50,6 @@ public class RolServiceJPA implements RolService {
         rolRepository.deleteById(id);
     }
 
-
     @Override
     public Optional<RolEntity> findByTipo(String tipo) {
         return rolRepository.findByTipo(tipo);
