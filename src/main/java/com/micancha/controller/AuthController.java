@@ -24,7 +24,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UsuarioDto> register(@Valid @RequestBody UsuarioRequestDto dto) {
+    public ResponseEntity<UsuarioDto> registrar(@Valid @RequestBody UsuarioRequestDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.save(dto));
     }
 

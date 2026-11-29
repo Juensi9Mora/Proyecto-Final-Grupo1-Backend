@@ -16,7 +16,6 @@ import com.micancha.mapper.UsuarioRequestMapper;
 import com.micancha.mapper.UsuarioMapper;
 import com.micancha.repository.RolRepository;
 import com.micancha.repository.UsuarioRepository;
-import com.micancha.security.JwtFilter;
 import com.micancha.security.JwtUtil;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,7 +28,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
 
 @Service
 public class UsuarioServiceJPA implements UsuarioService {
@@ -43,7 +41,14 @@ public class UsuarioServiceJPA implements UsuarioService {
     private final PasswordEncoder passwordEncoder;
 
 
-    public UsuarioServiceJPA(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper, RolRepository rolRepository, UsuarioRequestMapper usuarioRequestMapper, AuthenticationManager authenticationManager, JwtFilter jwtFilter, JwtUtil jwtUtil, PasswordEncoder passwordEncoder) {
+    public UsuarioServiceJPA(
+            UsuarioRepository usuarioRepository,
+            UsuarioMapper usuarioMapper,
+            RolRepository rolRepository,
+            UsuarioRequestMapper usuarioRequestMapper,
+            AuthenticationManager authenticationManager,
+            JwtUtil jwtUtil,
+            PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
         this.rolRepository = rolRepository;
@@ -108,11 +113,6 @@ public class UsuarioServiceJPA implements UsuarioService {
     @Override
     public void deleteById(Long id) {
 
-    }
-
-    @Override
-    public Optional<UsuarioDto> findByEmail(String email) {
-        return Optional.empty();
     }
 
     @Override

@@ -17,7 +17,6 @@ public interface UsuarioService {
     UsuarioDto save(UsuarioRequestDto usuarioRequestDto);
     UsuarioDto update(Long id, UsuarioDto usuarioDto);
     void deleteById(Long id);
-    Optional<UsuarioDto> findByEmail(String email);
     LoginResponseDto login(LoginRequestDto dto);
 }
 
