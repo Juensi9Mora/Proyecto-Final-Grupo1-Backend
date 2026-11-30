@@ -89,10 +89,14 @@ public class UsuarioServiceJPA implements UsuarioService {
         if (usuarioRepository.existsByTelefono(telefono)) {
             throw new UsuarioDuplicadoException("Ya existe un usuario con el teléfono " + telefono);
         }
-
+        // la primera vez que alguien se registre en Aiven, si el rol CLIENTE no
+        // existe en la tabla, Java lo creará solo y nunca volverá a fallar
         RolEntity rolCliente = rolRepository.findByTipo(TipoRol.CLIENTE.name())
-                .orElseThrow(() -> new DatosInvalidosException("No existe el rol " + TipoRol.CLIENTE.name()));
-
+                .orElseGet(() -> {
+                    RolEntity nuevoRol = new RolEntity();
+                    nuevoRol.setTipo(TipoRol.CLIENTE.name());
+                    return rolRepository.save(nuevoRol);
+                });
         UsuarioEntity usuario = usuarioRequestMapper.toEntity(dto);
         usuario.setNombre(dto.nombre().trim());
         usuario.setEmail(email);
