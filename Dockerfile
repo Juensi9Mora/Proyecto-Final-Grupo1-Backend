@@ -1,4 +1,4 @@
-# Stage 1: Build the application
+# Stage 1: Build the applicatio
 FROM gradle:8.5-jdk21 AS build
 
 # Set the working directory
