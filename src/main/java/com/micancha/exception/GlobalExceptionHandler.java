@@ -36,4 +36,21 @@ public class GlobalExceptionHandler {
         return problema;
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleIllegalArgument(IllegalArgumentException ex) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problema.setTitle("Datos inválidos");
+        return problema;
+    }
+
+    // Para en vez del error 400 indique informacion repetida en español
+    @ExceptionHandler({DatosInvalidosException.class, UsuarioDuplicadoException.class})
+    public ProblemDetail handleDatosInvalidos(RuntimeException ex) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problema.setTitle("Error en los datos enviados");
+        return problema;
+    }
+
+
+
 }
