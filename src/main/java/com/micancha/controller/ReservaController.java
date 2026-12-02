@@ -29,14 +29,4 @@ public class ReservaController {
 
         return ResponseEntity.ok(this.reservaServiceJPA.getAll());
     }
-
-    @PostMapping
-    public ResponseEntity<ReservaDto> crearReserva(
-            @Valid @RequestBody ReservaDto reservaDto,
-            Authentication authentication) {
-        // authentication.getName() obtiene el email del usuario autenticado vía JWT
-        String emailUsuario = authentication.getName();
-        ReservaDto creada = this.reservaServiceJPA.crearReserva(reservaDto, emailUsuario);
-        return ResponseEntity.status(HttpStatus.CREATED).body(creada);
-    }
 }
