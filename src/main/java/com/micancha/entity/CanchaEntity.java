@@ -13,8 +13,8 @@ public class CanchaEntity {
 
     @Column(nullable = false, length = 120)
     private String nombre;
-
-    @Column(name = "imagen_url", nullable = false, length = 500)
+    // Para imagenes pesadas columnDefinition = "LONGTEXT")
+    @Column(name = "imagen_url",  nullable = false, columnDefinition = "LONGTEXT")
     private String imagenUrl;
 
     @Column(nullable = false, length = 1000)
@@ -23,7 +23,7 @@ public class CanchaEntity {
     @Column(nullable = false, length = 500)
     private String direccion;
 
-    @Column(name = "direccion_url", nullable = false, length = 500)
+    @Column(name = "direccion_url",  nullable = false, columnDefinition = "LONGTEXT")
     private String direccionUrl;
 
     @Column(nullable = false, length = 80)
