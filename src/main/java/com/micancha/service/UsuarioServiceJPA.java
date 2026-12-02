@@ -131,6 +131,7 @@ public class UsuarioServiceJPA implements UsuarioService {
             userDetails = (UserDetails) authentication.getPrincipal();
         } catch (AuthenticationException e) {
             throw new CredencialesInvalidasException("Correo o contraseña incorrectos");
+
         }
 
         UsuarioEntity usuario = usuarioRepository.findByEmail(email)
@@ -138,8 +139,15 @@ public class UsuarioServiceJPA implements UsuarioService {
 
         String token = jwtUtil.generateToken(userDetails);
 
-        return new LoginResponseDto(token, "Bearer", usuario.getId(),
-                usuario.getNombre(), usuario.getEmail(), usuario.getRol().getTipo());
+        return new LoginResponseDto(
+                token,
+                "Bearer",
+                usuario.getId(),
+                usuario.getNombre(),
+                usuario.getTelefono(),
+                usuario.getEmail(),
+                usuario.getRol().getTipo()
+        );
     }
 }
 

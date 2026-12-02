@@ -5,6 +5,7 @@ public record LoginResponseDto(
         String tipoToken,
         Long id,
         String nombre,
+        String telefono,
         String email,
         String rol
 ) {
