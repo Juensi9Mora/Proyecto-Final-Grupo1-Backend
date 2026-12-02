@@ -37,42 +37,59 @@ public class CanchaServiceJPA implements CanchaService {
     @Transactional
     public CanchaEntity save(CanchaEntity cancha) {
         cancha.setEstado("ACTIVA");
-
         return canchaRepository.save(cancha);
     }
 
     @Override
     @Transactional
     public CanchaEntity update(Long id, CanchaEntity canchaActualizada) {
-
         CanchaEntity existente = canchaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cancha no encontrada con ID: " + id)
-                );
+                .orElseThrow(() -> new RuntimeException("Cancha no encontrada con ID: " + id));
 
-        existente.setNombre(canchaActualizada.getNombre());
-        existente.setImagenUrl(canchaActualizada.getImagenUrl());
-        existente.setDescripcion(canchaActualizada.getDescripcion());
-        existente.setDireccion(canchaActualizada.getDireccion());
-        existente.setDireccionUrl(canchaActualizada.getDireccionUrl());
-        existente.setPais(canchaActualizada.getPais());
-        existente.setCiudad(canchaActualizada.getCiudad());
-        existente.setCategoria(canchaActualizada.getCategoria());
-        existente.setPrecioHora(canchaActualizada.getPrecioHora());
-
-        if (canchaActualizada.getEstado() != null) {
+        // Solo actualiza si el campo viene con datos (evita error 500 por columnas nullable = false)
+        if (canchaActualizada.getNombre() != null && !canchaActualizada.getNombre().isBlank()) {
+            existente.setNombre(canchaActualizada.getNombre());
+        }
+        if (canchaActualizada.getImagenUrl() != null && !canchaActualizada.getImagenUrl().isBlank()) {
+            existente.setImagenUrl(canchaActualizada.getImagenUrl());
+        }
+        if (canchaActualizada.getDescripcion() != null && !canchaActualizada.getDescripcion().isBlank()) {
+            existente.setDescripcion(canchaActualizada.getDescripcion());
+        }
+        if (canchaActualizada.getDireccion() != null && !canchaActualizada.getDireccion().isBlank()) {
+            existente.setDireccion(canchaActualizada.getDireccion());
+        }
+        if (canchaActualizada.getDireccionUrl() != null && !canchaActualizada.getDireccionUrl().isBlank()) {
+            existente.setDireccionUrl(canchaActualizada.getDireccionUrl());
+        }
+        if (canchaActualizada.getPais() != null && !canchaActualizada.getPais().isBlank()) {
+            existente.setPais(canchaActualizada.getPais());
+        }
+        if (canchaActualizada.getCiudad() != null && !canchaActualizada.getCiudad().isBlank()) {
+            existente.setCiudad(canchaActualizada.getCiudad());
+        }
+        if (canchaActualizada.getCategoria() != null && !canchaActualizada.getCategoria().isBlank()) {
+            existente.setCategoria(canchaActualizada.getCategoria());
+        }
+        if (canchaActualizada.getPrecioHora() != null) {
+            existente.setPrecioHora(canchaActualizada.getPrecioHora());
+        }
+        if (canchaActualizada.getEstado() != null && !canchaActualizada.getEstado().isBlank()) {
             existente.setEstado(canchaActualizada.getEstado());
         }
+
         return canchaRepository.save(existente);
     }
 
     @Override
     @Transactional
     public void deleteById(Long id) {
+        CanchaEntity existente = canchaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cancha no encontrada con ID: " + id));
 
-        if (!canchaRepository.existsById(id)) {
-            throw new RuntimeException("Cancha no encontrada con ID: " + id);
-        }
-        canchaRepository.deleteById(id);
+        // Borrado lógico: evita error 500 por restricciones de llave foránea con reservas
+        existente.setEstado("INACTIVA");
+        canchaRepository.save(existente);
     }
 
     @Override
