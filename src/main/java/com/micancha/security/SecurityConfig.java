@@ -42,6 +42,7 @@ public class SecurityConfig {
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/canchas/**").permitAll()
                         .requestMatchers("/canchas/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/reservas/**").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
